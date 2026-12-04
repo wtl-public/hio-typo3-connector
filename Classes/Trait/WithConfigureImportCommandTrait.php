@@ -7,6 +7,7 @@ namespace Wtl\HioTypo3Connector\Trait;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputOption;
 use TYPO3\CMS\Extbase\Utility\LocalizationUtility;
+use Wtl\HioTypo3Connector\Configuration\ApiEndpointConfiguration;
 
 trait WithConfigureImportCommandTrait
 {
@@ -15,7 +16,7 @@ trait WithConfigureImportCommandTrait
             ->addArgument(
                 'endpoint',
                 InputArgument::REQUIRED,
-                'required argument: endpoint (the url to call)'
+                ApiEndpointConfiguration::getArgumentDescription()
             )->addArgument(
                 'storagePageId',
                 InputArgument::REQUIRED,

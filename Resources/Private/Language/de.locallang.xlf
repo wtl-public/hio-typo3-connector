@@ -562,6 +562,14 @@
             </trans-unit>
 
             <!-- Scheduler command labels -->
+            <trans-unit id="scheduler.apiEndpoint.configured" resname="scheduler.apiEndpoint.configured">
+                <source>Full API URLs take precedence. Relative paths use this base URL: %s</source>
+                <target>Vollständige API-URLs haben Vorrang. Relative Pfade verwenden diese Basis-URL: %s</target>
+            </trans-unit>
+            <trans-unit id="scheduler.apiEndpoint.unavailable" resname="scheduler.apiEndpoint.unavailable">
+                <source>Enter a full API URL. The base URL for relative paths is missing or invalid.</source>
+                <target>Gib eine vollständige API-URL ein. Die Basis-URL für relative Pfade fehlt oder ist ungültig.</target>
+            </trans-unit>
             <trans-unit id="scheduler.import.argument.username.description" resname="scheduler.import.argument.username.description">
                 <source>Optional BasicAuth username. Leave empty to use HIO_TYPO3_CONNECTOR_BASIC_AUTH_USERNAME from the process environment if available; otherwise no BasicAuth is used.</source>
                 <target>Optionaler BasicAuth-Username. Leer lassen, um HIO_TYPO3_CONNECTOR_BASIC_AUTH_USERNAME aus der Prozessumgebung zu verwenden, falls verfügbar; andernfalls wird kein BasicAuth verwendet.</target>

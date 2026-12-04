@@ -4,6 +4,7 @@ namespace Wtl\HioTypo3Connector\Services;
 
 use TYPO3\CMS\Core\Http\RequestFactory;
 use TYPO3\CMS\Core\Log\Logger;
+use Wtl\HioTypo3Connector\Configuration\ApiEndpointConfiguration;
 use Wtl\HioTypo3Connector\Configuration\BasicAuthConfiguration;
 
 class HioMiddlewareRequestImportService
@@ -56,7 +57,7 @@ class HioMiddlewareRequestImportService
         bool $disableBasicAuth = false
     ): void
     {
-        $this->url = $apiUrl;
+        $this->url = ApiEndpointConfiguration::resolve($apiUrl);
         $this->auth = $this->basicAuthConfiguration->resolve($apiUsername, $apiPassword, $disableBasicAuth);
         $this->verifySsl = $verifySsl;
         $this->webhookUrl = $webhookUrl;

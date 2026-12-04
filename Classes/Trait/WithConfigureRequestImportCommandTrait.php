@@ -7,6 +7,7 @@ namespace Wtl\HioTypo3Connector\Trait;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputOption;
 use TYPO3\CMS\Extbase\Utility\LocalizationUtility;
+use Wtl\HioTypo3Connector\Configuration\ApiEndpointConfiguration;
 
 trait WithConfigureRequestImportCommandTrait
 {
@@ -15,7 +16,7 @@ trait WithConfigureRequestImportCommandTrait
             ->addArgument(
                 'api-url',
                 InputArgument::REQUIRED,
-                'required argument: Middleware API-Endpoint URl'
+                ApiEndpointConfiguration::getArgumentDescription()
             )->addArgument(
                 't3-webhook-url',
                 InputArgument::REQUIRED,

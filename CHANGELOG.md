@@ -8,6 +8,17 @@ Die Versionierung folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Latest]
 
+### Scheduler
+
+- Pull- und Request-Importe können relative API-Endpunktpfade mit
+  `HIO_TYPO3_CONNECTOR_BASE_URL` kombinieren. Die Variable kann API-Version und
+  Säule enthalten. Bestehende Tasks mit vollständigen API-URLs verwenden diese
+  weiterhin unverändert.
+- Beim Öffnen des Task-Formulars zeigt der Scheduler die konfigurierte Basis-URL
+  oberhalb des URL-Feldes an.
+
+## [1.6.0]
+
 ### Fehlerbehebungen beim Import
 
 - Beim Import werden Nicht-BMP-Zeichen in `title`, `search_index` und neu erzeugten

@@ -170,13 +170,25 @@ Im TYPO3 Backend:
 
 * jeder der genannten Tasks hat folgende Parameter:
   * `Storage page ID` - die Speicherseite, unter der die importierten Datensätze gespeichert werden
-  * `URL` - die URL des `Publisher für HISinOne` REST API Endpoints
+  * `URL` - vollständige URL des REST-API-Endpunkts oder Pfad relativ zu `HIO_TYPO3_CONNECTOR_BASE_URL`
   * `username` - optionaler BasicAuth-Username zum Zugriff auf die API; leer lassen, um den Umgebungsvariablen-Fallback zu verwenden
   * `password` - optionales BasicAuth-Passwort zum Zugriff auf die API; leer lassen, um den Umgebungsvariablen-Fallback zu verwenden
   * `--no-basic-auth` - optional, deaktiviert BasicAuth für diesen Task; Scheduler- und Umgebungsvariablen-Zugangsdaten werden ignoriert
   * `--with-trashed` - optional, ruft auch die in der Middleware gelöschten Datensätze ab und verbirgt sie; setzt die beiden folgenden Optionen standardmäßig auf 7 bzw. 30 Tage
   * `--soft-delete-after-days=N` - optional, verbirgt Datensätze, deren `lastSeenAt` mehr als N Tage zurückliegt, auch solche, die die Middleware nicht mehr liefert
   * `--hard-delete-after-days=N` - optional, verschiebt vom Import verborgene Datensätze in den TYPO3-Papierkorb, sobald ihr Lösch-Zeitpunkt mehr als N Tage zurückliegt
+
+Eine vollständige HTTP(S)-URL im Planer hat Vorrang. Für eine zentrale Basis-URL setzt du
+`HIO_TYPO3_CONNECTOR_BASE_URL` im PHP-Prozess des Planers, zum Beispiel:
+
+```dotenv
+HIO_TYPO3_CONNECTOR_BASE_URL="https://publisher.example/typo3/api/v2/test"
+```
+
+Der Endpunkt `projects` oder `/projects` ergibt damit
+`https://publisher.example/typo3/api/v2/test/projects`. Der Planer zeigt die aktuell
+konfigurierte Basis-URL oberhalb des URL-Feldes an. Für Request-Importe gilt dieselbe
+Auflösung der API-URL. Die TYPO3-Webhook-URL wird separat eingestellt.
 
 BasicAuth kann zentral über Prozess-Umgebungsvariablen konfiguriert werden:
 
@@ -254,7 +266,7 @@ Im TYPO3 Backend:
   * `hio:request:publication:import` - Startet den Import von Publikationen aus HISinOne
 
 * jeder der genannten Tasks hat folgende Parameter:
-  * `API Endpoint URl` - die URL des `Publisher für HISinOne` REST API Endpoints
+  * `API Endpoint URL` - vollständige URL des REST-API-Endpunkts oder Pfad relativ zu `HIO_TYPO3_CONNECTOR_BASE_URL`
   * `API Basic auth username` - optionaler API-BasicAuth-Username; leer lassen, um den Umgebungsvariablen-Fallback zu verwenden
   * `API Basic auth password` - optionales API-BasicAuth-Passwort; leer lassen, um den Umgebungsvariablen-Fallback zu verwenden
   * `--api-no-basic-auth` - optional, deaktiviert API-BasicAuth für diesen Task; Scheduler- und Umgebungsvariablen-Zugangsdaten werden ignoriert

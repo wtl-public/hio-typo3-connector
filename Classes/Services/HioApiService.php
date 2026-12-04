@@ -7,6 +7,7 @@ namespace Wtl\HioTypo3Connector\Services;
 use TYPO3\CMS\Core\Http\RequestFactory;
 use TYPO3\CMS\Core\Log\Logger;
 use Psr\EventDispatcher\EventDispatcherInterface;
+use Wtl\HioTypo3Connector\Configuration\ApiEndpointConfiguration;
 use Wtl\HioTypo3Connector\Configuration\BasicAuthConfiguration;
 use Wtl\HioTypo3Connector\Publisher\ApiMeta;
 use Wtl\HioTypo3Connector\Publisher\ApiResponse;
@@ -59,7 +60,7 @@ class HioApiService
         bool $disableBasicAuth = false
     ): void
     {
-        $this->url = $url;
+        $this->url = ApiEndpointConfiguration::resolve($url);
         $this->auth = $this->basicAuthConfiguration->resolve($username, $password, $disableBasicAuth);
         $this->storagePageId = (int)$storagePageId;
         $this->verifySsl = $verifySsl;

@@ -432,6 +432,12 @@
             </trans-unit>
 
             <!-- Scheduler command labels -->
+            <trans-unit id="scheduler.apiEndpoint.configured" resname="scheduler.apiEndpoint.configured">
+                <source>Full API URLs take precedence. Relative paths use this base URL: %s</source>
+            </trans-unit>
+            <trans-unit id="scheduler.apiEndpoint.unavailable" resname="scheduler.apiEndpoint.unavailable">
+                <source>Enter a full API URL. The base URL for relative paths is missing or invalid.</source>
+            </trans-unit>
             <trans-unit id="scheduler.import.argument.username.description" resname="scheduler.import.argument.username.description">
                 <source>Optional BasicAuth username. Leave empty to use HIO_TYPO3_CONNECTOR_BASIC_AUTH_USERNAME from the process environment if available; otherwise no BasicAuth is used.</source>
             </trans-unit>
